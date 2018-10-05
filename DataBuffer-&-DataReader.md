@@ -2,6 +2,7 @@
 ### These classes assist in the handling of binary data.
 **Unless explicitly stated, values are unsigned and in little-endian byte order.**
 
+### DataBuffer
 * `DataBuffer([data])` - creates a new buffer with (optional) initial data.
   * `insert_raw(data)` - inserts raw binary data into the buffer.
     * 'data' can be a bytes object, string, or a DataBuffer/DataReader object
@@ -13,6 +14,8 @@
   * `insert_string(s, [encoding])` - inserts a null-terminated string into the buffer with the specified encoding (default: utf-8)
   * `insert_format(fmt, *args)` - inserts data into the buffer according to [struct.pack](https://docs.python.org/3/library/struct.html#struct.pack)
   * `clear()` - clears all data from the buffer
+
+### DataReader
 * `DataReader(data)` - creates a buffer with the initial data for reading
   * `get_raw([length])` - returns 'length' bytes from the buffer. 
     * If no length is given all bytes from the current position to the end will be returned.
@@ -27,6 +30,8 @@
   * `peek([size], [position], [format])` - returns a value from the buffer without advancing the read position.
     * If none of the optional arguments are specified, a single byte will be returned.
   * `eop()` - returns TRUE if the read position is at the end of the buffer
+
+### format_buffer
 * `format_buffer(data)` - returns a packet-log style printout of the given data
   * Treating either the DataBuffer or DataReader as a string will result in this output. eg: `print(DataBuffer(b'\x01'))`
 
